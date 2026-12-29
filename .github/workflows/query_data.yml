@@ -2,21 +2,29 @@ name: Query GitHub Traffic Data
 
 on:
   schedule:
-    # Runs at 23:30 UTC every day
-    - cron: '30 23 * * *'
+    # Runs every hour on the hour (UTC)
+    - cron: '0 * * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-data-update
+  cancel-in-progress: false
 
 jobs:
   query-traffic-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+          cache: 'pip'
 
       - name: Install Dependencies
         run: |
@@ -28,10 +36,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: python query_github_traffic_data.py
 
+      - name: Update Preview Plots
+        run: python create_preview_plots.py
+
       - name: Commit and Push
         run: |
-          git config --local user.email "noreply@github.com"
-          git config --local user.name "Bot"
-          git add data/*
-          git commit -m "data update"
-          git push
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data preview_plots
+          if ! git diff --staged --quiet; then
+            git commit -m "data update"
+            git push
+          else
+            echo "No changes to commit."
+          fi

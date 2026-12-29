@@ -6,7 +6,7 @@
     <title>GitHub Traffic Dashboard</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
-    <script defer data-domain="piebro.github.io/github-repo-traffic-stats" src="https://plausible.io/js/script.js"></script>
+    <script defer data-domain="waveplate.github.io/github-repo-traffic-stats" src="https://plausible.io/js/script.js"></script>
     <style>
         html {
             font-size: 14px;
@@ -131,26 +131,9 @@
     </style>
 </head>
 <body>
-    <h1 id="mainHeader"><a href="https://github.com/piebro">github.com/piebro</a>  traffic dashboard</h1>
+    <h1 id="mainHeader"><a href="https://github.com/waveplate">github.com/waveplate</a>  traffic dashboard</h1>
     <div id="previewView">
-        <div class="preview-grid">
-            <div class="preview-item"><img src="preview_plots/factorio-blueprint-visualizer.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/openstreetmap-statistics.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/deutsche-bahn-statistics.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/deutsche-bahn-data.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/plotting-maps.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/spotify-statistics.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/substitution-system.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/simple-website-change-detection.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/plotting-architecture.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/map2svg.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/piebro.github.io.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/generativeart.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/js-map-generator.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/plotting-ribbons.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/physarum-latent-walk.webp"/></div>
-            <div class="preview-item"><img src="preview_plots/simple-image-classification-labeling-website.webp"/></div>
-        </div>
+        <div class="preview-grid" id="previewGrid"></div>
     </div>
 
     <div id="dashboardView">
@@ -191,7 +174,7 @@
     </div>
 
     <p>
-        The code of this project can be found here: <a href="https://github.com/piebro/github-repo-traffic-stats">github.com/piebro/github-repo-traffic-stats</a>
+        The code of this project can be found here: <a href="https://github.com/waveplate/github-repo-traffic-stats">github.com/waveplate/github-repo-traffic-stats</a>
     </p>
 
     <script>
@@ -217,8 +200,9 @@
     // Function to fetch and parse CSV
     async function fetchCSV(url) {
         const response = await fetch(url);
+        if (!response.ok) return [];
         const text = await response.text();
-        return Papa.parse(text, { header: true, dynamicTyping: true }).data;
+        return Papa.parse(text, { header: true, dynamicTyping: true, skipEmptyLines: true }).data;
     }
 
     // Function to create a chart
@@ -234,7 +218,7 @@
     let allClonesData, allPathsData, allReferrersData, allViewsData;
 
     function addMissingDates(data, dateField) {
-        if (data.length === 0) return [];
+        if (!data || data.length === 0 || !data[0][dateField]) return [];
         
         const startDate = new Date(data[0][dateField]);
         const endDate = new Date();
@@ -269,7 +253,7 @@
         return n === 'total' ? data : data.slice(-n);
     }
 
-    let currentDataSource = 'factorio-blueprint-visualizer';
+    let currentDataSource = '';
 
     // Modified loadDataAndCreateCharts function
     async function loadDataAndCreateCharts() {
@@ -339,7 +323,7 @@
             for (let i = 1; i <= 10; i++) {
                 if (row[`path_${i}`] && row[`path_${i}_count`]) {
                     let path = row[`path_${i}`];
-                    path = path.replace(new RegExp(`^/piebro/${currentDataSource}`), '') || '/';
+                    path = path.replace(new RegExp(`^/waveplate/${currentDataSource}`), '') || '/';
                     const count = parseInt(row[`path_${i}_count`]);
                     accumulatedPaths[path] = (accumulatedPaths[path] || 0) + count;
                 }
@@ -456,14 +440,14 @@
         currentDataSource = repo;
         const repoLink = document.getElementById('repoLink');
         repoLink.textContent = repo;
-        repoLink.href = `https://github.com/piebro/${repo}`;
+        repoLink.href = `https://github.com/waveplate/${repo}`;
         loadDataAndCreateCharts();
         history.pushState({view: 'dashboard', repo: repo}, '', `#${repo}`);
         window.scrollTo(0, 0);
     }
 
     function showPreview() {
-        document.getElementById('previewView').style.display = 'flex';
+        document.getElementById('previewView').style.display = 'block';
         document.getElementById('dashboardView').style.display = 'none';
         document.getElementById('mainHeader').style.display = 'block';
         history.pushState({view: 'preview'}, '', '#preview');
@@ -478,18 +462,45 @@
         }
     });
 
-    // Initialize the page
-    document.querySelectorAll('.preview-item').forEach(item => {
-        item.addEventListener('click', () => {
-            const imgSrc = item.querySelector('img').src;
-            const filename = imgSrc.split('/').pop();
-            const dataSource = filename.replace('.webp', '');
-            this.showDashboard(dataSource);
-        });
-    });
-    showPreview();
+    async function loadPreviewGrid() {
+        const grid = document.getElementById('previewGrid');
+        try {
+            const response = await fetch('preview_plots/repos.json');
+            if (!response.ok) {
+                grid.innerHTML = '<p>No traffic data collected yet. Check back after the first workflow run.</p>';
+                return;
+            }
+            const repos = await response.json();
+            if (!repos.length) {
+                grid.innerHTML = '<p>No traffic data collected yet. Check back after the first workflow run.</p>';
+                return;
+            }
+            grid.innerHTML = '';
+            repos.forEach(repo => {
+                const name = typeof repo === 'string' ? repo : repo.name;
+                const item = document.createElement('div');
+                item.className = 'preview-item';
+                const img = document.createElement('img');
+                img.src = `preview_plots/${encodeURIComponent(name)}.webp`;
+                img.alt = name;
+                img.loading = 'lazy';
+                item.appendChild(img);
+                item.addEventListener('click', () => showDashboard(name));
+                grid.appendChild(item);
+            });
+        } catch (err) {
+            grid.innerHTML = '<p>Unable to load repository preview plots.</p>';
+        }
+    }
 
-    loadDataAndCreateCharts();
+    // Initialize the page
+    loadPreviewGrid();
+    const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (initialHash && initialHash !== 'preview') {
+        showDashboard(initialHash);
+    } else {
+        showPreview();
+    }
     </script>
 </body>
 </html>

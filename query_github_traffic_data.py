@@ -1,109 +1,126 @@
-import os
-import requests
 import csv
-from datetime import datetime, timedelta
+import os
+from datetime import datetime, timezone
+import requests
 
 BASE_URL = "https://api.github.com"
 GITHUB_TOKEN = os.getenv("GH_TOKEN")
 headers = {
     "Authorization": f"token {GITHUB_TOKEN}",
-    "Accept": "application/vnd.github.v3+json"
+    "Accept": "application/vnd.github.v3+json",
 }
 
+
 def get_github_data(endpoint):
-    response = requests.get(f"{BASE_URL}{endpoint}", headers=headers)
+    response = requests.get(f"{BASE_URL}{endpoint}", headers=headers, timeout=30)
     response.raise_for_status()
     return response.json()
 
-def append_to_csv(filename, data):
-    file_exists = os.path.isfile(filename)
+
+def upsert_csv(filename, updates_by_date, fieldnames):
+    if not updates_by_date:
+        return
+
+    rows_by_date = {}
+    if os.path.isfile(filename):
+        with open(filename, "r", newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                date_key = row.get("date")
+                if date_key:
+                    rows_by_date[date_key] = row
+
+    rows_by_date.update(updates_by_date)
+
     os.makedirs(os.path.dirname(filename), exist_ok=True)
-    
-    with open(filename, 'a', newline='') as f:
-        writer = csv.writer(f)
-        if not file_exists:
-            writer.writerow(data.keys())
-        writer.writerow(data.values())
+    with open(filename, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        for date_key in sorted(rows_by_date.keys()):
+            writer.writerow({field: rows_by_date[date_key].get(field, "") for field in fieldnames})
+
 
 def save_views_clones_data(data, filename):
-    yesterday = (datetime.now() - timedelta(days=1)).date()
+    updates = {}
     for item in data:
-        item_date = datetime.strptime(item['timestamp'][:10], '%Y-%m-%d').date()
-        if item_date == yesterday:
-            csv_data = {
-                'date': item_date.strftime('%Y-%m-%d'),
-                'count': item['count'],
-                'uniques': item['uniques']
-            }
-            append_to_csv(filename, csv_data)
-            break
+        item_date = item["timestamp"][:10]
+        updates[item_date] = {
+            "date": item_date,
+            "count": item["count"],
+            "uniques": item["uniques"],
+        }
+    upsert_csv(filename, updates, ["date", "count", "uniques"])
+
 
 def save_referrers_paths_data(data, filename, data_type):
-    today = datetime.now().date().strftime('%Y-%m-%d')
-    csv_data = {'date': today}
-
-    # If data is empty, don't write anything
     if not data:
         return
 
-    # Ensure we always have 10 items, pad with empty data if necessary
-    padded_data = data[:10] + [{'path': '', 'referrer': '', 'count': '', 'uniques': ''}] * (10 - len(data))
+    today = datetime.now(timezone.utc).date().strftime("%Y-%m-%d")
+    csv_data = {"date": today}
+    fieldnames = ["date"]
+
+    padded_data = data[:10] + [{"path": "", "referrer": "", "count": "", "uniques": ""}] * (10 - len(data))
 
     for i, item in enumerate(padded_data, 1):
-        csv_data[f'{data_type}_{i}'] = item['path'] if data_type == 'path' else item['referrer']
-        csv_data[f'{data_type}_{i}_count'] = item['count']
-        csv_data[f'{data_type}_{i}_uniques'] = item['uniques']
+        key_col = f"{data_type}_{i}"
+        count_col = f"{data_type}_{i}_count"
+        uniques_col = f"{data_type}_{i}_uniques"
+        fieldnames.extend([key_col, count_col, uniques_col])
+        csv_data[key_col] = item["path"] if data_type == "path" else item["referrer"]
+        csv_data[count_col] = item["count"]
+        csv_data[uniques_col] = item["uniques"]
 
-    file_exists = os.path.isfile(filename)
-
-    os.makedirs(os.path.dirname(filename), exist_ok=True)
-
-    with open(filename, 'a', newline='') as f:
-        writer = csv.writer(f)
-        if not file_exists:
-            writer.writerow(csv_data.keys())
-        writer.writerow(csv_data.values())
+    upsert_csv(filename, {today: csv_data}, fieldnames)
 
 
 def get_user_public_repos(username):
     repos = []
     page = 1
     while True:
-        response = get_github_data(f"/search/repositories?q=user:{username}+is:public&page={page}&per_page=100")
-        if not response['items']:
+        response = get_github_data(f"/users/{username}/repos?type=owner&per_page=100&page={page}")
+        if not response:
             break
-        repos.extend([repo['name'] for repo in response['items']])
+        repos.extend([repo["name"] for repo in response if not repo.get("private", False)])
+        if len(response) < 100:
+            break
         page += 1
-    return repos
+    return sorted(repos)
+
 
 def main():
-    with open('github_username.txt', 'r') as file:
+    if not GITHUB_TOKEN:
+        raise RuntimeError("GH_TOKEN environment variable is not set")
+
+    with open("github_username.txt", "r", encoding="utf-8") as file:
         owner = file.read().strip()
-        
+
     repos = get_user_public_repos(owner)
-    
+    print(f"Found {len(repos)} public repositories for {owner}")
+
     for repo in repos:
         print(f"Processing repository: {repo}")
         try:
             # Get and save views data
             views_data = get_github_data(f"/repos/{owner}/{repo}/traffic/views")
-            save_views_clones_data(views_data['views'], f'data/github_views/{repo}.csv')
-            
+            save_views_clones_data(views_data.get("views", []), f"data/github_views/{repo}.csv")
+
             # Get and save clones data
             clones_data = get_github_data(f"/repos/{owner}/{repo}/traffic/clones")
-            save_views_clones_data(clones_data['clones'], f'data/github_clones/{repo}.csv')
-            
+            save_views_clones_data(clones_data.get("clones", []), f"data/github_clones/{repo}.csv")
+
             # Get and save popular paths data
             paths_data = get_github_data(f"/repos/{owner}/{repo}/traffic/popular/paths")
-            save_referrers_paths_data(paths_data, f'data/github_paths/{repo}.csv', 'path')
-            
+            save_referrers_paths_data(paths_data, f"data/github_paths/{repo}.csv", "path")
+
             # Get and save referrers data
             referrers_data = get_github_data(f"/repos/{owner}/{repo}/traffic/popular/referrers")
-            save_referrers_paths_data(referrers_data, f'data/github_referrers/{repo}.csv', 'ref')
-            
+            save_referrers_paths_data(referrers_data, f"data/github_referrers/{repo}.csv", "ref")
+
         except requests.exceptions.HTTPError as e:
             print(f"Error processing {repo}: {e}")
             continue
+
 
 if __name__ == "__main__":
     main()

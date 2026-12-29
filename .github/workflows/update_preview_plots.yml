@@ -1,22 +1,27 @@
 name: Update Preview Plots
 
 on:
-  schedule:
-    # Runs at 23:30 UTC every day
-    - cron: '0 6 1 * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-data-update
+  cancel-in-progress: false
+
 jobs:
-  query-traffic-data:
+  update-preview-plots:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+          cache: 'pip'
 
       - name: Install Dependencies
         run: |
@@ -28,8 +33,12 @@ jobs:
 
       - name: Commit and Push
         run: |
-          git config --local user.email "noreply@github.com"
-          git config --local user.name "Bot"
-          git add preview_plots/*
-          git commit -m "update preview plots"
-          git push
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add preview_plots
+          if ! git diff --staged --quiet; then
+            git commit -m "update preview plots"
+            git push
+          else
+            echo "No changes to commit."
+          fi
