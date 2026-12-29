@@ -11,7 +11,8 @@ headers = {
     "Accept": "application/vnd.github.v3+json",
 }
 
-SUMMARY_WINDOWS = (7, 14, 30, 365)
+HOURLY_WINDOWS = (24, 48, 72)
+DAILY_WINDOWS = (7, 14, 30, 365)
 
 
 def get_github_data(endpoint):
@@ -111,8 +112,73 @@ def read_metric_csv(filepath):
     return rows
 
 
+def parse_iso_utc(ts_str):
+    return datetime.strptime(ts_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def update_hourly_snapshots(current_totals, now_utc, data_dir="data"):
+    """Maintain piecewise-constant hourly snapshots for exact rolling 24/48/72h deltas."""
+    snapshots_path = os.path.join(data_dir, "hourly_snapshots.json")
+    snapshots = []
+    if os.path.isfile(snapshots_path):
+        try:
+            with open(snapshots_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    snapshots = loaded
+        except (OSError, json.JSONDecodeError):
+            snapshots = []
+
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    should_append = not snapshots or snapshots[-1].get("totals") != current_totals
+    if should_append:
+        snapshots.append({"timestamp": now_iso, "totals": current_totals})
+
+    # Keep all snapshots within the max hourly window plus the single latest baseline <= cutoff
+    max_window_cutoff = now_utc - timedelta(hours=max(HOURLY_WINDOWS))
+    older = []
+    recent = []
+    for snap in snapshots:
+        try:
+            snap_ts = parse_iso_utc(snap["timestamp"])
+        except (KeyError, ValueError):
+            continue
+        if snap_ts <= max_window_cutoff:
+            older.append((snap_ts, snap))
+        else:
+            recent.append((snap_ts, snap))
+
+    older.sort(key=lambda x: x[0])
+    recent.sort(key=lambda x: x[0])
+    pruned = ([older[-1][1]] if older else []) + [s for _, s in recent]
+
+    if should_append or len(pruned) != len(snapshots):
+        os.makedirs(data_dir, exist_ok=True)
+        with open(snapshots_path, "w", encoding="utf-8") as f:
+            json.dump(pruned, f, separators=(",", ":"))
+            f.write("\n")
+
+    return pruned
+
+
+def find_baseline_snapshot(snapshots, target_utc):
+    """Return the latest snapshot with timestamp <= target_utc, or None if history is too short."""
+    baseline = None
+    baseline_ts = None
+    for snap in snapshots:
+        try:
+            snap_ts = parse_iso_utc(snap["timestamp"])
+        except (KeyError, ValueError):
+            continue
+        if snap_ts <= target_utc and (baseline_ts is None or snap_ts > baseline_ts):
+            baseline = snap
+            baseline_ts = snap_ts
+    return baseline
+
+
 def build_summary(owner, data_dir="data"):
-    today = datetime.now(timezone.utc).date()
+    now_utc = datetime.now(timezone.utc)
+    today = now_utc.date()
     views_dir = os.path.join(data_dir, "github_views")
     clones_dir = os.path.join(data_dir, "github_clones")
 
@@ -123,34 +189,90 @@ def build_summary(owner, data_dir="data"):
                 if fname.endswith(".csv"):
                     repo_names.add(fname[:-4])
 
-    cutoffs = {str(days): today - timedelta(days=days - 1) for days in SUMMARY_WINDOWS}
-    repos_summary = []
+    sorted_repos = sorted(repo_names, key=str.lower)
+    repo_rows = {}
+    today_has_traffic = False
 
-    for repo in sorted(repo_names, key=str.lower):
+    for repo in sorted_repos:
         views_rows = read_metric_csv(os.path.join(views_dir, f"{repo}.csv"))
         clones_rows = read_metric_csv(os.path.join(clones_dir, f"{repo}.csv"))
-
-        entry = {"name": repo}
-
-        def aggregate(rows, min_date=None):
-            total_count = 0
-            total_uniques = 0
+        repo_rows[repo] = (views_rows, clones_rows)
+        for rows in (views_rows, clones_rows):
             for row_date, count, uniques in rows:
-                if min_date is None or row_date >= min_date:
-                    total_count += count
-                    total_uniques += uniques
-            return total_count, total_uniques
+                if row_date == today and (count > 0 or uniques > 0):
+                    today_has_traffic = True
 
+    def aggregate(rows, min_date=None):
+        total_count = 0
+        total_uniques = 0
+        for row_date, count, uniques in rows:
+            if min_date is None or row_date >= min_date:
+                total_count += count
+                total_uniques += uniques
+        return total_count, total_uniques
+
+    # Compute cumulative all-time totals per repo for hourly snapshot tracking
+    current_totals = {}
+    for repo in sorted_repos:
+        views_rows, clones_rows = repo_rows[repo]
         v_tot, v_uni = aggregate(views_rows)
         c_tot, c_uni = aggregate(clones_rows)
-        entry["total"] = {
+        current_totals[repo] = {
             "views": v_tot,
             "unique_views": v_uni,
             "clones": c_tot,
             "unique_clones": c_uni,
         }
 
-        for key, cutoff in cutoffs.items():
+    snapshots = update_hourly_snapshots(current_totals, now_utc, data_dir=data_dir)
+
+    # Determine whether each hourly window has enough snapshot history or falls back to daily buckets
+    hourly_baselines = {}
+    window_modes = {}
+    anchor_date = today if today_has_traffic else (today - timedelta(days=1))
+    for hours in HOURLY_WINDOWS:
+        key = f"{hours}h"
+        baseline = find_baseline_snapshot(snapshots, now_utc - timedelta(hours=hours))
+        hourly_baselines[key] = baseline
+        window_modes[key] = "hourly" if baseline is not None else "daily"
+
+    daily_cutoffs = {str(days): today - timedelta(days=days - 1) for days in DAILY_WINDOWS}
+    repos_summary = []
+
+    for repo in sorted_repos:
+        views_rows, clones_rows = repo_rows[repo]
+        entry = {
+            "name": repo,
+            "total": current_totals[repo],
+        }
+
+        for hours in HOURLY_WINDOWS:
+            key = f"{hours}h"
+            baseline = hourly_baselines[key]
+            if baseline is not None:
+                prev = baseline.get("totals", {}).get(
+                    repo, {"views": 0, "unique_views": 0, "clones": 0, "unique_clones": 0}
+                )
+                cur = current_totals[repo]
+                entry[key] = {
+                    "views": max(0, cur["views"] - prev.get("views", 0)),
+                    "unique_views": max(0, cur["unique_views"] - prev.get("unique_views", 0)),
+                    "clones": max(0, cur["clones"] - prev.get("clones", 0)),
+                    "unique_clones": max(0, cur["unique_clones"] - prev.get("unique_clones", 0)),
+                }
+            else:
+                days = hours // 24
+                cutoff = anchor_date - timedelta(days=days - 1)
+                v_tot, v_uni = aggregate(views_rows, cutoff)
+                c_tot, c_uni = aggregate(clones_rows, cutoff)
+                entry[key] = {
+                    "views": v_tot,
+                    "unique_views": v_uni,
+                    "clones": c_tot,
+                    "unique_clones": c_uni,
+                }
+
+        for key, cutoff in daily_cutoffs.items():
             v_tot, v_uni = aggregate(views_rows, cutoff)
             c_tot, c_uni = aggregate(clones_rows, cutoff)
             entry[key] = {
@@ -173,12 +295,16 @@ def build_summary(owner, data_dir="data"):
     os.makedirs(data_dir, exist_ok=True)
     summary_path = os.path.join(data_dir, "summary.json")
 
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    generated_at = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     if os.path.isfile(summary_path):
         try:
             with open(summary_path, "r", encoding="utf-8") as f:
                 existing = json.load(f)
-            if existing.get("owner") == owner and existing.get("repos") == repos_summary:
+            if (
+                existing.get("owner") == owner
+                and existing.get("window_modes") == window_modes
+                and existing.get("repos") == repos_summary
+            ):
                 generated_at = existing.get("generated_at", generated_at)
         except (OSError, json.JSONDecodeError):
             pass
@@ -186,13 +312,14 @@ def build_summary(owner, data_dir="data"):
     summary = {
         "generated_at": generated_at,
         "owner": owner,
+        "window_modes": window_modes,
         "repos": repos_summary,
     }
 
     with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
         f.write("\n")
-    print(f"Wrote {summary_path} with {len(repos_summary)} repositories")
+    print(f"Wrote {summary_path} with {len(repos_summary)} repositories (window_modes={window_modes})")
 
 
 def main():

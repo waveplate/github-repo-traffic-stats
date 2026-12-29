@@ -1,6 +1,11 @@
 {
-  "generated_at": "2026-12-29T19:03:05Z",
+  "generated_at": "2026-12-29T19:07:13Z",
   "owner": "waveplate",
+  "window_modes": {
+    "24h": "daily",
+    "48h": "daily",
+    "72h": "daily"
+  },
   "repos": [
     {
       "name": "tcd1304ap-stm32-ccdview",
@@ -9,6 +14,24 @@
         "unique_views": 23,
         "clones": 29,
         "unique_clones": 24
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 4,
+        "unique_views": 3,
+        "clones": 4,
+        "unique_clones": 2
+      },
+      "72h": {
+        "views": 4,
+        "unique_views": 3,
+        "clones": 7,
+        "unique_clones": 3
       },
       "7": {
         "views": 5,
@@ -43,6 +66,24 @@
         "clones": 302,
         "unique_clones": 50
       },
+      "24h": {
+        "views": 32,
+        "unique_views": 1,
+        "clones": 266,
+        "unique_clones": 25
+      },
+      "48h": {
+        "views": 32,
+        "unique_views": 1,
+        "clones": 271,
+        "unique_clones": 30
+      },
+      "72h": {
+        "views": 34,
+        "unique_views": 2,
+        "clones": 296,
+        "unique_clones": 47
+      },
       "7": {
         "views": 36,
         "unique_views": 3,
@@ -75,6 +116,24 @@
         "unique_views": 32,
         "clones": 111,
         "unique_clones": 74
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 4,
+        "unique_clones": 4
+      },
+      "48h": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 6,
+        "unique_clones": 6
+      },
+      "72h": {
+        "views": 7,
+        "unique_views": 7,
+        "clones": 9,
+        "unique_clones": 8
       },
       "7": {
         "views": 33,
@@ -109,6 +168,24 @@
         "clones": 91,
         "unique_clones": 57
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 9,
+        "unique_clones": 7
+      },
+      "48h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 21,
+        "unique_clones": 15
+      },
+      "72h": {
+        "views": 4,
+        "unique_views": 4,
+        "clones": 36,
+        "unique_clones": 22
+      },
       "7": {
         "views": 10,
         "unique_views": 10,
@@ -141,6 +218,24 @@
         "unique_views": 8,
         "clones": 87,
         "unique_clones": 58
+      },
+      "24h": {
+        "views": 6,
+        "unique_views": 2,
+        "clones": 16,
+        "unique_clones": 13
+      },
+      "48h": {
+        "views": 6,
+        "unique_views": 2,
+        "clones": 20,
+        "unique_clones": 17
+      },
+      "72h": {
+        "views": 6,
+        "unique_views": 2,
+        "clones": 31,
+        "unique_clones": 22
       },
       "7": {
         "views": 7,
@@ -175,6 +270,24 @@
         "clones": 23,
         "unique_clones": 20
       },
+      "24h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 2,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 5,
+        "unique_clones": 4
+      },
+      "72h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 6,
+        "unique_clones": 5
+      },
       "7": {
         "views": 4,
         "unique_views": 4,
@@ -207,6 +320,24 @@
         "unique_views": 6,
         "clones": 7,
         "unique_clones": 7
+      },
+      "24h": {
+        "views": 4,
+        "unique_views": 3,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 5,
+        "unique_views": 4,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "72h": {
+        "views": 5,
+        "unique_views": 4,
+        "clones": 2,
+        "unique_clones": 2
       },
       "7": {
         "views": 7,
@@ -241,6 +372,24 @@
         "clones": 6,
         "unique_clones": 5
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
       "7": {
         "views": 7,
         "unique_views": 4,
@@ -273,6 +422,24 @@
         "unique_views": 2,
         "clones": 4,
         "unique_clones": 4
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 1,
@@ -307,6 +474,24 @@
         "clones": 5,
         "unique_clones": 5
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -339,6 +524,24 @@
         "unique_views": 3,
         "clones": 2,
         "unique_clones": 2
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 1,
@@ -373,6 +576,24 @@
         "clones": 9,
         "unique_clones": 9
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
       "7": {
         "views": 2,
         "unique_views": 2,
@@ -405,6 +626,24 @@
         "unique_views": 2,
         "clones": 6,
         "unique_clones": 5
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 3,
+        "unique_clones": 2
       },
       "7": {
         "views": 0,
@@ -439,6 +678,24 @@
         "clones": 3,
         "unique_clones": 3
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 1,
         "unique_views": 1,
@@ -471,6 +728,24 @@
         "unique_views": 2,
         "clones": 3,
         "unique_clones": 3
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 1,
@@ -505,6 +780,24 @@
         "clones": 51,
         "unique_clones": 43
       },
+      "24h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 3,
+        "unique_clones": 3
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 6,
+        "unique_clones": 6
+      },
       "7": {
         "views": 1,
         "unique_views": 1,
@@ -537,6 +830,24 @@
         "unique_views": 1,
         "clones": 6,
         "unique_clones": 5
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
@@ -571,6 +882,24 @@
         "clones": 5,
         "unique_clones": 4
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 1,
         "unique_views": 1,
@@ -603,6 +932,24 @@
         "unique_views": 1,
         "clones": 4,
         "unique_clones": 4
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 1,
@@ -637,6 +984,24 @@
         "clones": 3,
         "unique_clones": 3
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 1,
         "unique_views": 1,
@@ -669,6 +1034,24 @@
         "unique_views": 1,
         "clones": 2,
         "unique_clones": 2
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 1,
@@ -703,6 +1086,24 @@
         "clones": 1,
         "unique_clones": 1
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -733,6 +1134,24 @@
       "total": {
         "views": 1,
         "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
         "clones": 0,
         "unique_clones": 0
       },
@@ -769,6 +1188,24 @@
         "clones": 10,
         "unique_clones": 8
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -801,6 +1238,24 @@
         "unique_views": 0,
         "clones": 9,
         "unique_clones": 8
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 4,
+        "unique_clones": 3
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 4,
+        "unique_clones": 3
       },
       "7": {
         "views": 0,
@@ -835,6 +1290,24 @@
         "clones": 6,
         "unique_clones": 4
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 1
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 5,
+        "unique_clones": 3
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -867,6 +1340,24 @@
         "unique_views": 0,
         "clones": 5,
         "unique_clones": 5
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
@@ -901,6 +1392,24 @@
         "clones": 4,
         "unique_clones": 4
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -933,6 +1442,24 @@
         "unique_views": 0,
         "clones": 3,
         "unique_clones": 3
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
@@ -967,6 +1494,24 @@
         "clones": 3,
         "unique_clones": 3
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -999,6 +1544,24 @@
         "unique_views": 0,
         "clones": 3,
         "unique_clones": 3
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
       },
       "7": {
         "views": 0,
@@ -1033,6 +1596,24 @@
         "clones": 1,
         "unique_clones": 1
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1065,6 +1646,24 @@
         "unique_views": 0,
         "clones": 1,
         "unique_clones": 1
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
@@ -1099,6 +1698,24 @@
         "clones": 1,
         "unique_clones": 1
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1127,6 +1744,24 @@
     {
       "name": "lwip",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 1,
@@ -1165,6 +1800,24 @@
         "clones": 0,
         "unique_clones": 0
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1193,6 +1846,24 @@
     {
       "name": "FIGfonts",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 0,
@@ -1231,6 +1902,24 @@
         "clones": 0,
         "unique_clones": 0
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1259,6 +1948,24 @@
     {
       "name": "html2irc",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 0,
@@ -1297,6 +2004,24 @@
         "clones": 0,
         "unique_clones": 0
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1325,6 +2050,24 @@
     {
       "name": "ircrobots",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 0,
@@ -1363,6 +2106,24 @@
         "clones": 0,
         "unique_clones": 0
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1391,6 +2152,24 @@
     {
       "name": "pschedule",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 0,
@@ -1429,6 +2208,24 @@
         "clones": 0,
         "unique_clones": 0
       },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
       "7": {
         "views": 0,
         "unique_views": 0,
@@ -1457,6 +2254,24 @@
     {
       "name": "pycchat",
       "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
         "views": 0,
         "unique_views": 0,
         "clones": 0,
