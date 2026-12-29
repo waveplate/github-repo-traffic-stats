@@ -1,6 +1,7 @@
 import csv
+import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import requests
 
 BASE_URL = "https://api.github.com"
@@ -9,6 +10,8 @@ headers = {
     "Authorization": f"token {GITHUB_TOKEN}",
     "Accept": "application/vnd.github.v3+json",
 }
+
+SUMMARY_WINDOWS = (7, 14, 30, 365)
 
 
 def get_github_data(endpoint):
@@ -88,6 +91,110 @@ def get_user_public_repos(username):
     return sorted(repos)
 
 
+def read_metric_csv(filepath):
+    rows = []
+    if not os.path.isfile(filepath):
+        return rows
+    with open(filepath, "r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            date_str = (row.get("date") or "").strip()
+            if not date_str:
+                continue
+            try:
+                row_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+                count = int(row.get("count") or 0)
+                uniques = int(row.get("uniques") or 0)
+            except ValueError:
+                continue
+            rows.append((row_date, count, uniques))
+    return rows
+
+
+def build_summary(owner, data_dir="data"):
+    today = datetime.now(timezone.utc).date()
+    views_dir = os.path.join(data_dir, "github_views")
+    clones_dir = os.path.join(data_dir, "github_clones")
+
+    repo_names = set()
+    for d in (views_dir, clones_dir):
+        if os.path.isdir(d):
+            for fname in os.listdir(d):
+                if fname.endswith(".csv"):
+                    repo_names.add(fname[:-4])
+
+    cutoffs = {str(days): today - timedelta(days=days - 1) for days in SUMMARY_WINDOWS}
+    repos_summary = []
+
+    for repo in sorted(repo_names, key=str.lower):
+        views_rows = read_metric_csv(os.path.join(views_dir, f"{repo}.csv"))
+        clones_rows = read_metric_csv(os.path.join(clones_dir, f"{repo}.csv"))
+
+        entry = {"name": repo}
+
+        def aggregate(rows, min_date=None):
+            total_count = 0
+            total_uniques = 0
+            for row_date, count, uniques in rows:
+                if min_date is None or row_date >= min_date:
+                    total_count += count
+                    total_uniques += uniques
+            return total_count, total_uniques
+
+        v_tot, v_uni = aggregate(views_rows)
+        c_tot, c_uni = aggregate(clones_rows)
+        entry["total"] = {
+            "views": v_tot,
+            "unique_views": v_uni,
+            "clones": c_tot,
+            "unique_clones": c_uni,
+        }
+
+        for key, cutoff in cutoffs.items():
+            v_tot, v_uni = aggregate(views_rows, cutoff)
+            c_tot, c_uni = aggregate(clones_rows, cutoff)
+            entry[key] = {
+                "views": v_tot,
+                "unique_views": v_uni,
+                "clones": c_tot,
+                "unique_clones": c_uni,
+            }
+
+        repos_summary.append(entry)
+
+    repos_summary.sort(
+        key=lambda r: (
+            -r["total"]["views"],
+            -r["total"]["clones"],
+            r["name"].lower(),
+        )
+    )
+
+    os.makedirs(data_dir, exist_ok=True)
+    summary_path = os.path.join(data_dir, "summary.json")
+
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if os.path.isfile(summary_path):
+        try:
+            with open(summary_path, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            if existing.get("owner") == owner and existing.get("repos") == repos_summary:
+                generated_at = existing.get("generated_at", generated_at)
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    summary = {
+        "generated_at": generated_at,
+        "owner": owner,
+        "repos": repos_summary,
+    }
+
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+        f.write("\n")
+    print(f"Wrote {summary_path} with {len(repos_summary)} repositories")
+
+
 def main():
     if not GITHUB_TOKEN:
         raise RuntimeError("GH_TOKEN environment variable is not set")
@@ -120,6 +227,8 @@ def main():
         except requests.exceptions.HTTPError as e:
             print(f"Error processing {repo}: {e}")
             continue
+
+    build_summary(owner)
 
 
 if __name__ == "__main__":

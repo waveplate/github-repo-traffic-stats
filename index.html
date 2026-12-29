@@ -8,141 +8,326 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     <script defer data-domain="waveplate.github.io/github-repo-traffic-stats" src="https://plausible.io/js/script.js"></script>
     <style>
+        :root {
+            --bg: #f6f8fa;
+            --surface: #ffffff;
+            --border: #d0d7de;
+            --border-subtle: #eaeef2;
+            --text: #1f2328;
+            --muted: #656d76;
+            --accent: #0969da;
+            --hover: #f3f6fa;
+        }
+        * {
+            box-sizing: border-box;
+        }
         html {
             font-size: 14px;
         }
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-            background-color: #f0f0f0;
-            text-align: center;
+            padding: 24px 16px 40px;
+            background-color: var(--bg);
+            color: var(--text);
         }
-        .charts-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            max-width: 1500px;
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1100px;
             margin: 0 auto;
         }
-        .chart-container {
-            flex: 1 1 calc(50% - 20px);
-            min-width: 300px;
-            max-width: 700px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            padding: 20px;
-        }
-        h1, h2 {
-            color: #333;
-        }
-        select {
-            margin: 10px 5px;
-        }
-        .preview-grid {
+        .page-header {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            max-width: 1500px;
-            margin: 0 auto;
-        }
-        .preview-item {
-            flex: 1 1 700px;
-            max-width: 700px;
-            cursor: pointer;
-        }
-        .preview-item img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        #dashboardView {
-            display: none;
-        }
-        #backButton {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            padding: 10px 15px;
-            background-color: #f0f0f0;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        #backButton:hover {
-            background-color: #e0e0e0;
-        }
-        .dashboard-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
             margin-bottom: 20px;
         }
-        .dashboard-header h1 {
-            margin-right: 20px;
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.6rem;
         }
+        .last-updated {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .summary-card .label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .summary-card .value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .controls input[type="search"],
+        .controls select,
         #timeRange {
-            font-size: 16px;
+            font-size: 0.95rem;
             padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--text);
+        }
+        .controls input[type="search"] {
+            flex: 1 1 240px;
+            min-width: 180px;
+        }
+        .controls label.toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        thead th {
+            background: #f6f8fa;
+            border-bottom: 1px solid var(--border);
+            padding: 11px 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--muted);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+        thead th:hover {
+            color: var(--text);
+            background: #eef2f6;
+        }
+        thead th.active {
+            color: var(--text);
+        }
+        thead th.num,
+        tbody td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .sort-indicator {
+            display: inline-block;
+            width: 1em;
+            margin-left: 4px;
+            font-size: 0.75rem;
+            opacity: 0.35;
+        }
+        thead th.active .sort-indicator {
+            opacity: 1;
+            color: var(--accent);
+        }
+        tbody tr {
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+        }
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+        tbody tr:hover {
+            background: var(--hover);
+        }
+        tbody td {
+            padding: 10px 14px;
+            white-space: nowrap;
+        }
+        tbody td.zero {
+            color: #9aa3ad;
+        }
+        .repo-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        .repo-name {
+            color: var(--accent);
+        }
+        .ext-link {
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .ext-link:hover {
+            color: var(--text);
+            background: #e2e8f0;
+            text-decoration: none;
+        }
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 28px 16px;
         }
 
+        /* Detail dashboard view */
+        #dashboardView {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
         .dashboard-header {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 20px;
-            position: relative;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
         }
-
+        .dashboard-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
         #backButton {
-            position: static;
-            margin-bottom: 10px;
+            padding: 8px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text);
         }
-
+        #backButton:hover {
+            background: var(--hover);
+        }
         .repo-title {
-            margin-right: 20px;
+            margin: 0;
+            font-size: 1.4rem;
             word-break: break-word;
         }
-
-        @media (min-width: 768px) {
-            .dashboard-header {
-                flex-direction: row;
-                align-items: center;
-            }
-
-            #backButton {
-                position: absolute;
-                top: 20px;
-                left: 20px;
-                margin-bottom: 0;
-            }
-
-            .repo-title {
-                margin-left: 60px;
-            }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        .chart-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+        }
+        .chart-container h2 {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
-    <h1 id="mainHeader"><a href="https://github.com/waveplate">github.com/waveplate</a>  traffic dashboard</h1>
-    <div id="previewView">
-        <div class="preview-grid" id="previewGrid"></div>
+    <div id="overviewView" class="container">
+        <div class="page-header">
+            <h1><a href="https://github.com/waveplate">github.com/waveplate</a> traffic dashboard</h1>
+            <span class="last-updated" id="lastUpdated"></span>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="label">Total Views</div>
+                <div class="value" id="sumViews">-</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Unique Views</div>
+                <div class="value" id="sumUniqueViews">-</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Total Clones</div>
+                <div class="value" id="sumClones">-</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Unique Clones</div>
+                <div class="value" id="sumUniqueClones">-</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="search" id="searchInput" placeholder="Filter repositories..." aria-label="Filter repositories">
+            <select id="overviewRange" aria-label="Time range">
+                <option value="total">All Time</option>
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="365">Last 365 days</option>
+            </select>
+            <label class="toggle">
+                <input type="checkbox" id="hideZero">
+                Hide zero-activity repos
+            </label>
+        </div>
+
+        <div class="table-wrap">
+            <table id="reposTable">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Repository<span class="sort-indicator"></span></th>
+                        <th data-sort="views" class="num">Views (Total)<span class="sort-indicator"></span></th>
+                        <th data-sort="unique_views" class="num">Views (Unique)<span class="sort-indicator"></span></th>
+                        <th data-sort="clones" class="num">Clones (Total)<span class="sort-indicator"></span></th>
+                        <th data-sort="unique_clones" class="num">Clones (Unique)<span class="sort-indicator"></span></th>
+                    </tr>
+                </thead>
+                <tbody id="reposBody">
+                    <tr><td colspan="5" class="empty-state">Loading traffic stats...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div id="dashboardView">
         <div class="dashboard-header">
-            <button id="backButton" onclick="showPreview()">← Back</button>
-            <h1 class="repo-title">GitHub Traffic Dashboard - <a id="repoLink" href="#" target="_blank"></a></h1>
-            <select id="timeRange" onchange="updateCharts()">
-                <option value="total">Total</option>
+            <div class="dashboard-header-left">
+                <button id="backButton" onclick="showOverview()">← All Repositories</button>
+                <h1 class="repo-title"><a id="repoLink" href="#" target="_blank" rel="noopener"></a></h1>
+            </div>
+            <select id="timeRange" onchange="updateCharts()" aria-label="Time range">
+                <option value="total">All Time</option>
                 <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
                 <option value="30">Last 30 days</option>
                 <option value="365">Last 365 days</option>
             </select>
@@ -153,19 +338,14 @@
                 <h2>GitHub Views</h2>
                 <canvas id="viewsChart"></canvas>
             </div>
-
             <div class="chart-container">
                 <h2>GitHub Clones</h2>
                 <canvas id="clonesChart"></canvas>
             </div>
-            
-
             <div class="chart-container">
                 <h2>Approximate Top GitHub Referrers</h2>
                 <canvas id="referrersChart"></canvas>
             </div>
-            
-            
             <div class="chart-container">
                 <h2>Approximate Top GitHub Paths</h2>
                 <canvas id="pathsChart"></canvas>
@@ -173,9 +353,9 @@
         </div>
     </div>
 
-    <p>
-        The code of this project can be found here: <a href="https://github.com/waveplate/github-repo-traffic-stats">github.com/waveplate/github-repo-traffic-stats</a>
-    </p>
+    <footer>
+        Source: <a href="https://github.com/waveplate/github-repo-traffic-stats">github.com/waveplate/github-repo-traffic-stats</a>
+    </footer>
 
     <script>
     const PIE_CHART_COLORS = [
@@ -186,7 +366,7 @@
         'rgba(153, 102, 255, 0.6)',
         'rgba(255, 159, 64, 0.6)',
         'rgba(199, 199, 199, 0.6)',
-        'rgba(83, 102, 255, 0.6)',  
+        'rgba(83, 102, 255, 0.6)',
         'rgba(255, 99, 255, 0.6)',
         'rgba(127, 127, 127, 0.6)',
         'rgba(255, 0, 0, 0.6)',
@@ -195,9 +375,164 @@
         'rgba(128, 0, 128, 0.6)',
         'rgba(255, 165, 0, 0.6)',
         'rgba(0, 128, 128, 0.6)'
-    ]
+    ];
 
-    // Function to fetch and parse CSV
+    let ownerName = 'waveplate';
+    let reposSummary = [];
+    let sortKey = 'views';
+    let sortDir = 'desc';
+
+    function formatNumber(n) {
+        return Number(n || 0).toLocaleString();
+    }
+
+    function getMetrics(repo, rangeKey) {
+        return repo[rangeKey] || { views: 0, unique_views: 0, clones: 0, unique_clones: 0 };
+    }
+
+    function renderTable() {
+        const rangeKey = document.getElementById('overviewRange').value;
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const hideZero = document.getElementById('hideZero').checked;
+
+        let rows = reposSummary.map(repo => {
+            const m = getMetrics(repo, rangeKey);
+            return {
+                name: repo.name,
+                views: m.views || 0,
+                unique_views: m.unique_views || 0,
+                clones: m.clones || 0,
+                unique_clones: m.unique_clones || 0
+            };
+        });
+
+        if (query) {
+            rows = rows.filter(r => r.name.toLowerCase().includes(query));
+        }
+        if (hideZero) {
+            rows = rows.filter(r => r.views > 0 || r.unique_views > 0 || r.clones > 0 || r.unique_clones > 0);
+        }
+
+        rows.sort((a, b) => {
+            let cmp;
+            if (sortKey === 'name') {
+                cmp = a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+            } else {
+                cmp = a[sortKey] - b[sortKey];
+                if (cmp === 0) {
+                    cmp = b.views - a.views || b.clones - a.clones || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+                    return cmp;
+                }
+            }
+            return sortDir === 'asc' ? cmp : -cmp;
+        });
+
+        let sumViews = 0, sumUniqueViews = 0, sumClones = 0, sumUniqueClones = 0;
+        for (const r of rows) {
+            sumViews += r.views;
+            sumUniqueViews += r.unique_views;
+            sumClones += r.clones;
+            sumUniqueClones += r.unique_clones;
+        }
+        document.getElementById('sumViews').textContent = formatNumber(sumViews);
+        document.getElementById('sumUniqueViews').textContent = formatNumber(sumUniqueViews);
+        document.getElementById('sumClones').textContent = formatNumber(sumClones);
+        document.getElementById('sumUniqueClones').textContent = formatNumber(sumUniqueClones);
+
+        document.querySelectorAll('#reposTable thead th').forEach(th => {
+            const key = th.dataset.sort;
+            const indicator = th.querySelector('.sort-indicator');
+            if (key === sortKey) {
+                th.classList.add('active');
+                indicator.textContent = sortDir === 'asc' ? '▲' : '▼';
+            } else {
+                th.classList.remove('active');
+                indicator.textContent = '⇅';
+            }
+        });
+
+        const tbody = document.getElementById('reposBody');
+        if (!rows.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No repositories match the current filter.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        for (const r of rows) {
+            const tr = document.createElement('tr');
+            tr.addEventListener('click', () => showDashboard(r.name));
+
+            const nameTd = document.createElement('td');
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'repo-cell';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'repo-name';
+            nameSpan.textContent = r.name;
+
+            const ghLink = document.createElement('a');
+            ghLink.className = 'ext-link';
+            ghLink.href = `https://github.com/${encodeURIComponent(ownerName)}/${encodeURIComponent(r.name)}`;
+            ghLink.target = '_blank';
+            ghLink.rel = 'noopener';
+            ghLink.title = 'Open on GitHub';
+            ghLink.textContent = '↗';
+            ghLink.addEventListener('click', e => e.stopPropagation());
+
+            nameWrap.appendChild(nameSpan);
+            nameWrap.appendChild(ghLink);
+            nameTd.appendChild(nameWrap);
+            tr.appendChild(nameTd);
+
+            for (const val of [r.views, r.unique_views, r.clones, r.unique_clones]) {
+                const td = document.createElement('td');
+                td.className = val === 0 ? 'num zero' : 'num';
+                td.textContent = formatNumber(val);
+                tr.appendChild(td);
+            }
+
+            tbody.appendChild(tr);
+        }
+    }
+
+    async function loadSummary() {
+        try {
+            const response = await fetch('data/summary.json');
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const summary = await response.json();
+            ownerName = summary.owner || ownerName;
+            reposSummary = summary.repos || [];
+            if (summary.generated_at) {
+                const d = new Date(summary.generated_at);
+                document.getElementById('lastUpdated').textContent = `Updated ${d.toLocaleString()}`;
+            }
+            renderTable();
+        } catch (err) {
+            document.getElementById('reposBody').innerHTML =
+                '<tr><td colspan="5" class="empty-state">No traffic data available yet.</td></tr>';
+        }
+    }
+
+    document.querySelectorAll('#reposTable thead th').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.sort;
+            if (sortKey === key) {
+                sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortKey = key;
+                sortDir = key === 'name' ? 'asc' : 'desc';
+            }
+            renderTable();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('overviewRange').addEventListener('change', renderTable);
+    document.getElementById('hideZero').addEventListener('change', renderTable);
+
+    // Detail chart view
     async function fetchCSV(url) {
         const response = await fetch(url);
         if (!response.ok) return [];
@@ -205,7 +540,6 @@
         return Papa.parse(text, { header: true, dynamicTyping: true, skipEmptyLines: true }).data;
     }
 
-    // Function to create a chart
     function createChart(elementId, type, data, options) {
         return new Chart(document.getElementById(elementId), {
             type: type,
@@ -215,30 +549,27 @@
     }
 
     let clonesChart, pathsChart, referrersChart, viewsChart;
-    let allClonesData, allPathsData, allReferrersData, allViewsData;
+    let allClonesData = [], allPathsData = [], allReferrersData = [], allViewsData = [];
+    let currentDataSource = '';
+    let overviewScrollPosition = 0;
 
     function addMissingDates(data, dateField) {
         if (!data || data.length === 0 || !data[0][dateField]) return [];
-        
+
         const startDate = new Date(data[0][dateField]);
         const endDate = new Date();
         const dateRange = getDateRange(startDate, endDate);
-        
-        // Create a lookup object for quick access
+
         const dataLookup = {};
         data.forEach(entry => {
             dataLookup[entry[dateField]] = entry;
         });
-        
-        const filledData = dateRange.map(date => {
-            return dataLookup[date] || {
-                [dateField]: date,
-                count: 0,
-                uniques: 0
-            };
+
+        return dateRange.map(date => dataLookup[date] || {
+            [dateField]: date,
+            count: 0,
+            uniques: 0
         });
-        
-        return filledData;
     }
 
     function getDateRange(startDate, endDate) {
@@ -253,60 +584,52 @@
         return n === 'total' ? data : data.slice(-n);
     }
 
-    let currentDataSource = '';
-
-    // Modified loadDataAndCreateCharts function
     async function loadDataAndCreateCharts() {
-        // Load all data
-        allClonesData = addMissingDates(await fetchCSV(`data/github_clones/${currentDataSource}.csv`), 'date');
-        allPathsData = addMissingDates(await fetchCSV(`data/github_paths/${currentDataSource}.csv`), 'date');
-        allReferrersData = addMissingDates(await fetchCSV(`data/github_referrers/${currentDataSource}.csv`), 'date');
-        allViewsData = addMissingDates(await fetchCSV(`data/github_views/${currentDataSource}.csv`), 'date');
+        const encoded = encodeURIComponent(currentDataSource);
+        const [clones, paths, referrers, views] = await Promise.all([
+            fetchCSV(`data/github_clones/${encoded}.csv`),
+            fetchCSV(`data/github_paths/${encoded}.csv`),
+            fetchCSV(`data/github_referrers/${encoded}.csv`),
+            fetchCSV(`data/github_views/${encoded}.csv`)
+        ]);
+        allClonesData = addMissingDates(clones, 'date');
+        allPathsData = addMissingDates(paths, 'date');
+        allReferrersData = addMissingDates(referrers, 'date');
+        allViewsData = addMissingDates(views, 'date');
 
-        // Initial chart creation
         updateCharts();
     }
 
-    // Function to update charts based on selected time range
     function updateCharts() {
         const timeRange = document.getElementById('timeRange').value;
-        const days = timeRange === 'total' ? 'total' : parseInt(timeRange);
+        const days = timeRange === 'total' ? 'total' : parseInt(timeRange, 10);
 
-        const clonesData = filterLastNEntries(allClonesData, days);
-        const pathsData = filterLastNEntries(allPathsData, days);
-        const referrersData = filterLastNEntries(allReferrersData, days);
-        const viewsData = filterLastNEntries(allViewsData, days);
-
-        updateClonesChart(clonesData);
-        updatePathsChart(pathsData);
-        updateReferrersChart(referrersData);
-        updateViewsChart(viewsData);
+        updateClonesChart(filterLastNEntries(allClonesData, days));
+        updatePathsChart(filterLastNEntries(allPathsData, days));
+        updateReferrersChart(filterLastNEntries(allReferrersData, days));
+        updateViewsChart(filterLastNEntries(allViewsData, days));
     }
 
-    // Functions to update individual charts
     function updateClonesChart(clonesData) {
         if (clonesChart) clonesChart.destroy();
+        const totalClones = clonesData.reduce((sum, row) => sum + (row.count || 0), 0);
+        const totalUniqueClones = clonesData.reduce((sum, row) => sum + (row.uniques || 0), 0);
 
-        // Calculate total clones and unique clones
-        const totalClones = clonesData.reduce((sum, row) => sum + row.count, 0);
-        const totalUniqueClones = clonesData.reduce((sum, row) => sum + row.uniques, 0);
-
-        // Update the chart container's heading
-        const clonesChartContainer = document.getElementById('clonesChart').closest('.chart-container');
-        clonesChartContainer.querySelector('h2').innerHTML = `GitHub Clones (Total: ${totalClones}, Unique: ${totalUniqueClones})`;
+        const container = document.getElementById('clonesChart').closest('.chart-container');
+        container.querySelector('h2').textContent = `GitHub Clones (Total: ${formatNumber(totalClones)}, Unique: ${formatNumber(totalUniqueClones)})`;
 
         clonesChart = createChart('clonesChart', 'line', {
             labels: clonesData.map(row => row.date),
             datasets: [
                 {
                     label: 'Count',
-                    data: clonesData.map(row => row.count),
+                    data: clonesData.map(row => row.count || 0),
                     borderColor: 'rgb(75, 192, 192)',
                     tension: 0.1
                 },
                 {
                     label: 'Uniques',
-                    data: clonesData.map(row => row.uniques),
+                    data: clonesData.map(row => row.uniques || 0),
                     borderColor: 'rgb(255, 99, 132)',
                     tension: 0.1
                 }
@@ -318,31 +641,24 @@
         if (pathsChart) pathsChart.destroy();
         const accumulatedPaths = {};
 
-        // Accumulate paths from all dates
         pathsData.forEach(row => {
             for (let i = 1; i <= 10; i++) {
                 if (row[`path_${i}`] && row[`path_${i}_count`]) {
                     let path = row[`path_${i}`];
-                    path = path.replace(new RegExp(`^/waveplate/${currentDataSource}`), '') || '/';
-                    const count = parseInt(row[`path_${i}_count`]);
+                    path = path.replace(new RegExp(`^/${ownerName}/${currentDataSource}`), '') || '/';
+                    const count = parseInt(row[`path_${i}_count`], 10);
                     accumulatedPaths[path] = (accumulatedPaths[path] || 0) + count;
                 }
             }
         });
 
-        // Sort paths by count
-        const sortedPaths = Object.entries(accumulatedPaths)
-            .sort((a, b) => b[1] - a[1]);
-
-        // Prepare data for the chart
+        const sortedPaths = Object.entries(accumulatedPaths).sort((a, b) => b[1] - a[1]);
         let pathLabels, pathCounts;
         if (sortedPaths.length > 15) {
             pathLabels = sortedPaths.slice(0, 15).map(([path]) => path);
             pathLabels.push('Other');
-            // the data is divided by 13, because the paths and referrers are a snapshot each day of the last 14 days
             pathCounts = sortedPaths.slice(0, 15).map(([_, count]) => Math.ceil(count / 13));
-            const otherPaths = Math.ceil(sortedPaths.slice(15).reduce((sum, [_, count]) => sum + count, 0) / 13);
-            pathCounts.push(otherPaths);
+            pathCounts.push(Math.ceil(sortedPaths.slice(15).reduce((sum, [_, count]) => sum + count, 0) / 13));
         } else {
             pathLabels = sortedPaths.map(([path]) => path);
             pathCounts = sortedPaths.map(([_, count]) => Math.ceil(count / 13));
@@ -362,29 +678,23 @@
         if (referrersChart) referrersChart.destroy();
         const accumulatedReferrers = {};
 
-        // Accumulate referrers from all dates
         referrersData.forEach(row => {
             for (let i = 1; i <= 10; i++) {
                 if (row[`ref_${i}`] && row[`ref_${i}_uniques`]) {
                     const referrer = row[`ref_${i}`];
-                    const uniques = parseInt(row[`ref_${i}_uniques`]);
+                    const uniques = parseInt(row[`ref_${i}_uniques`], 10);
                     accumulatedReferrers[referrer] = (accumulatedReferrers[referrer] || 0) + uniques;
                 }
             }
         });
 
-        // Sort referrers by unique count
-        const sortedReferrers = Object.entries(accumulatedReferrers)
-            .sort((a, b) => b[1] - a[1]);
-
-        // Prepare data for the chart
+        const sortedReferrers = Object.entries(accumulatedReferrers).sort((a, b) => b[1] - a[1]);
         let referrerLabels, referrerCounts;
         if (sortedReferrers.length > 15) {
             referrerLabels = sortedReferrers.slice(0, 15).map(([referrer]) => referrer);
             referrerLabels.push('Other');
             referrerCounts = sortedReferrers.slice(0, 15).map(([_, count]) => Math.ceil(count / 14));
-            const otherReferrers = Math.ceil(sortedReferrers.slice(15).reduce((sum, [_, count]) => sum + count, 0) / 14);
-            referrerCounts.push(otherReferrers);
+            referrerCounts.push(Math.ceil(sortedReferrers.slice(15).reduce((sum, [_, count]) => sum + count, 0) / 14));
         } else {
             referrerLabels = sortedReferrers.map(([referrer]) => referrer);
             referrerCounts = sortedReferrers.map(([_, count]) => Math.ceil(count / 14));
@@ -402,27 +712,24 @@
 
     function updateViewsChart(viewsData) {
         if (viewsChart) viewsChart.destroy();
+        const totalViews = viewsData.reduce((sum, row) => sum + (row.count || 0), 0);
+        const totalUniqueViews = viewsData.reduce((sum, row) => sum + (row.uniques || 0), 0);
 
-        // Calculate total views and unique views
-        const totalViews = viewsData.reduce((sum, row) => sum + row.count, 0);
-        const totalUniqueViews = viewsData.reduce((sum, row) => sum + row.uniques, 0);
-
-        // Update the chart container's heading
-        const viewsChartContainer = document.getElementById('viewsChart').closest('.chart-container');
-        viewsChartContainer.querySelector('h2').innerHTML = `GitHub Views (Total: ${totalViews}, Unique: ${totalUniqueViews})`;
+        const container = document.getElementById('viewsChart').closest('.chart-container');
+        container.querySelector('h2').textContent = `GitHub Views (Total: ${formatNumber(totalViews)}, Unique: ${formatNumber(totalUniqueViews)})`;
 
         viewsChart = createChart('viewsChart', 'line', {
             labels: viewsData.map(row => row.date),
             datasets: [
                 {
                     label: 'Views',
-                    data: viewsData.map(row => row.count),
+                    data: viewsData.map(row => row.count || 0),
                     borderColor: 'rgb(75, 192, 192)',
                     tension: 0.1
                 },
                 {
                     label: 'Unique Views',
-                    data: viewsData.map(row => row.uniques),
+                    data: viewsData.map(row => row.uniques || 0),
                     borderColor: 'rgb(255, 99, 132)',
                     tension: 0.1
                 }
@@ -430,76 +737,45 @@
         });
     }
 
-    let previewScrollPosition = 0;
-
-    function showDashboard(repo) {
-        previewScrollPosition = window.scrollY;
-        document.getElementById('previewView').style.display = 'none';
+    function showDashboard(repo, pushHistory = true) {
+        overviewScrollPosition = window.scrollY;
+        document.getElementById('overviewView').style.display = 'none';
         document.getElementById('dashboardView').style.display = 'block';
-        document.getElementById('mainHeader').style.display = 'none';
+        document.getElementById('timeRange').value = document.getElementById('overviewRange').value;
         currentDataSource = repo;
         const repoLink = document.getElementById('repoLink');
-        repoLink.textContent = repo;
-        repoLink.href = `https://github.com/waveplate/${repo}`;
+        repoLink.textContent = `${ownerName}/${repo}`;
+        repoLink.href = `https://github.com/${encodeURIComponent(ownerName)}/${encodeURIComponent(repo)}`;
         loadDataAndCreateCharts();
-        history.pushState({view: 'dashboard', repo: repo}, '', `#${repo}`);
+        if (pushHistory) {
+            history.pushState({ view: 'dashboard', repo: repo }, '', `#${encodeURIComponent(repo)}`);
+        }
         window.scrollTo(0, 0);
     }
 
-    function showPreview() {
-        document.getElementById('previewView').style.display = 'block';
+    function showOverview(pushHistory = true) {
+        document.getElementById('overviewView').style.display = 'block';
         document.getElementById('dashboardView').style.display = 'none';
-        document.getElementById('mainHeader').style.display = 'block';
-        history.pushState({view: 'preview'}, '', '#preview');
-        window.scrollTo(0, previewScrollPosition);
+        if (pushHistory) {
+            history.pushState({ view: 'overview' }, '', '#');
+        }
+        window.scrollTo(0, overviewScrollPosition);
     }
 
-    window.addEventListener('popstate', (event) => {
+    window.addEventListener('popstate', event => {
         if (event.state && event.state.view === 'dashboard') {
-            showDashboard(event.state.repo);
+            showDashboard(event.state.repo, false);
         } else {
-            showPreview();
+            showOverview(false);
         }
     });
 
-    async function loadPreviewGrid() {
-        const grid = document.getElementById('previewGrid');
-        try {
-            const response = await fetch('preview_plots/repos.json');
-            if (!response.ok) {
-                grid.innerHTML = '<p>No traffic data collected yet. Check back after the first workflow run.</p>';
-                return;
-            }
-            const repos = await response.json();
-            if (!repos.length) {
-                grid.innerHTML = '<p>No traffic data collected yet. Check back after the first workflow run.</p>';
-                return;
-            }
-            grid.innerHTML = '';
-            repos.forEach(repo => {
-                const name = typeof repo === 'string' ? repo : repo.name;
-                const item = document.createElement('div');
-                item.className = 'preview-item';
-                const img = document.createElement('img');
-                img.src = `preview_plots/${encodeURIComponent(name)}.webp`;
-                img.alt = name;
-                img.loading = 'lazy';
-                item.appendChild(img);
-                item.addEventListener('click', () => showDashboard(name));
-                grid.appendChild(item);
-            });
-        } catch (err) {
-            grid.innerHTML = '<p>Unable to load repository preview plots.</p>';
-        }
-    }
-
-    // Initialize the page
-    loadPreviewGrid();
+    loadSummary();
     const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     if (initialHash && initialHash !== 'preview') {
-        showDashboard(initialHash);
+        showDashboard(initialHash, false);
     } else {
-        showPreview();
+        showOverview(false);
     }
     </script>
 </body>
