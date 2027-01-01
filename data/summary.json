@@ -1,418 +1,571 @@
 {
-  "generated_at": "2026-12-29T19:07:13Z",
+  "generated_at": "2027-01-01T22:38:25Z",
   "owner": "waveplate",
   "window_modes": {
-    "24h": "daily",
-    "48h": "daily",
-    "72h": "daily"
+    "24h": "hourly",
+    "48h": "hourly",
+    "72h": "hourly"
   },
   "repos": [
     {
-      "name": "tcd1304ap-stm32-ccdview",
+      "name": "drama-rs-backbone-chat",
       "total": {
-        "views": 40,
-        "unique_views": 23,
-        "clones": 29,
-        "unique_clones": 24
+        "views": 117,
+        "unique_views": 101,
+        "clones": 123,
+        "unique_clones": 86
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 1
+        "views": 83,
+        "unique_views": 69,
+        "clones": 12,
+        "unique_clones": 12
       },
       "48h": {
-        "views": 4,
-        "unique_views": 3,
-        "clones": 4,
-        "unique_clones": 2
+        "views": 83,
+        "unique_views": 69,
+        "clones": 12,
+        "unique_clones": 12
       },
       "72h": {
-        "views": 4,
-        "unique_views": 3,
-        "clones": 7,
-        "unique_clones": 3
+        "views": 83,
+        "unique_views": 69,
+        "clones": 12,
+        "unique_clones": 12
       },
       "7": {
-        "views": 5,
-        "unique_views": 4,
-        "clones": 10,
-        "unique_clones": 6
+        "views": 90,
+        "unique_views": 76,
+        "clones": 21,
+        "unique_clones": 20
       },
       "14": {
-        "views": 40,
-        "unique_views": 23,
-        "clones": 27,
-        "unique_clones": 22
+        "views": 117,
+        "unique_views": 101,
+        "clones": 123,
+        "unique_clones": 86
       },
       "30": {
-        "views": 40,
-        "unique_views": 23,
-        "clones": 29,
-        "unique_clones": 24
+        "views": 117,
+        "unique_views": 101,
+        "clones": 123,
+        "unique_clones": 86
       },
       "365": {
-        "views": 40,
-        "unique_views": 23,
-        "clones": 29,
-        "unique_clones": 24
+        "views": 117,
+        "unique_views": 101,
+        "clones": 123,
+        "unique_clones": 86
       }
     },
     {
       "name": "m64wasm",
       "total": {
-        "views": 36,
-        "unique_views": 3,
-        "clones": 302,
-        "unique_clones": 50
+        "views": 61,
+        "unique_views": 6,
+        "clones": 418,
+        "unique_clones": 77
       },
       "24h": {
-        "views": 32,
-        "unique_views": 1,
-        "clones": 266,
-        "unique_clones": 25
+        "views": 25,
+        "unique_views": 3,
+        "clones": 116,
+        "unique_clones": 27
       },
       "48h": {
-        "views": 32,
-        "unique_views": 1,
-        "clones": 271,
-        "unique_clones": 30
+        "views": 25,
+        "unique_views": 3,
+        "clones": 116,
+        "unique_clones": 27
       },
       "72h": {
-        "views": 34,
-        "unique_views": 2,
-        "clones": 296,
-        "unique_clones": 47
+        "views": 25,
+        "unique_views": 3,
+        "clones": 116,
+        "unique_clones": 27
       },
       "7": {
-        "views": 36,
-        "unique_views": 3,
-        "clones": 296,
-        "unique_clones": 47
+        "views": 59,
+        "unique_views": 5,
+        "clones": 412,
+        "unique_clones": 74
       },
       "14": {
-        "views": 36,
-        "unique_views": 3,
-        "clones": 302,
-        "unique_clones": 50
+        "views": 61,
+        "unique_views": 6,
+        "clones": 413,
+        "unique_clones": 75
       },
       "30": {
-        "views": 36,
-        "unique_views": 3,
-        "clones": 302,
-        "unique_clones": 50
+        "views": 61,
+        "unique_views": 6,
+        "clones": 418,
+        "unique_clones": 77
       },
       "365": {
-        "views": 36,
-        "unique_views": 3,
-        "clones": 302,
-        "unique_clones": 50
+        "views": 61,
+        "unique_views": 6,
+        "clones": 418,
+        "unique_clones": 77
       }
     },
     {
-      "name": "drama-rs-backbone-chat",
+      "name": "tcd1304ap-stm32-ccdview",
       "total": {
-        "views": 34,
-        "unique_views": 32,
-        "clones": 111,
-        "unique_clones": 74
+        "views": 45,
+        "unique_views": 28,
+        "clones": 34,
+        "unique_clones": 29
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 4
+        "views": 5,
+        "unique_views": 5,
+        "clones": 5,
+        "unique_clones": 5
       },
       "48h": {
-        "views": 3,
-        "unique_views": 3,
-        "clones": 6,
-        "unique_clones": 6
+        "views": 5,
+        "unique_views": 5,
+        "clones": 5,
+        "unique_clones": 5
       },
       "72h": {
-        "views": 7,
-        "unique_views": 7,
-        "clones": 9,
-        "unique_clones": 8
+        "views": 5,
+        "unique_views": 5,
+        "clones": 5,
+        "unique_clones": 5
       },
       "7": {
-        "views": 33,
-        "unique_views": 31,
-        "clones": 54,
-        "unique_clones": 38
+        "views": 9,
+        "unique_views": 8,
+        "clones": 12,
+        "unique_clones": 8
       },
       "14": {
         "views": 34,
-        "unique_views": 32,
-        "clones": 111,
-        "unique_clones": 74
+        "unique_views": 21,
+        "clones": 24,
+        "unique_clones": 20
       },
       "30": {
-        "views": 34,
-        "unique_views": 32,
-        "clones": 111,
-        "unique_clones": 74
+        "views": 45,
+        "unique_views": 28,
+        "clones": 34,
+        "unique_clones": 29
       },
       "365": {
-        "views": 34,
-        "unique_views": 32,
-        "clones": 111,
-        "unique_clones": 74
+        "views": 45,
+        "unique_views": 28,
+        "clones": 34,
+        "unique_clones": 29
       }
     },
     {
       "name": "spotifm",
       "total": {
-        "views": 26,
-        "unique_views": 23,
-        "clones": 91,
-        "unique_clones": 57
+        "views": 29,
+        "unique_views": 26,
+        "clones": 105,
+        "unique_clones": 66
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 9,
-        "unique_clones": 7
+        "views": 3,
+        "unique_views": 3,
+        "clones": 14,
+        "unique_clones": 9
       },
       "48h": {
-        "views": 2,
-        "unique_views": 2,
-        "clones": 21,
-        "unique_clones": 15
+        "views": 3,
+        "unique_views": 3,
+        "clones": 14,
+        "unique_clones": 9
       },
       "72h": {
-        "views": 4,
-        "unique_views": 4,
-        "clones": 36,
-        "unique_clones": 22
+        "views": 3,
+        "unique_views": 3,
+        "clones": 14,
+        "unique_clones": 9
       },
       "7": {
-        "views": 10,
-        "unique_views": 10,
-        "clones": 81,
-        "unique_clones": 47
+        "views": 7,
+        "unique_views": 7,
+        "clones": 50,
+        "unique_clones": 31
       },
       "14": {
-        "views": 19,
-        "unique_views": 17,
-        "clones": 90,
-        "unique_clones": 56
+        "views": 20,
+        "unique_views": 18,
+        "clones": 99,
+        "unique_clones": 60
       },
       "30": {
-        "views": 26,
-        "unique_views": 23,
-        "clones": 91,
-        "unique_clones": 57
+        "views": 29,
+        "unique_views": 26,
+        "clones": 105,
+        "unique_clones": 66
       },
       "365": {
-        "views": 26,
-        "unique_views": 23,
-        "clones": 91,
-        "unique_clones": 57
+        "views": 29,
+        "unique_views": 26,
+        "clones": 105,
+        "unique_clones": 66
+      }
+    },
+    {
+      "name": "pyylmao-core",
+      "total": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "24h": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "48h": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "72h": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "7": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "14": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "30": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
+      },
+      "365": {
+        "views": 15,
+        "unique_views": 14,
+        "clones": 114,
+        "unique_clones": 61
       }
     },
     {
       "name": "img2irc",
       "total": {
-        "views": 12,
-        "unique_views": 8,
-        "clones": 87,
-        "unique_clones": 58
+        "views": 14,
+        "unique_views": 10,
+        "clones": 101,
+        "unique_clones": 69
       },
       "24h": {
-        "views": 6,
+        "views": 2,
         "unique_views": 2,
-        "clones": 16,
-        "unique_clones": 13
+        "clones": 14,
+        "unique_clones": 11
       },
       "48h": {
-        "views": 6,
+        "views": 2,
         "unique_views": 2,
-        "clones": 20,
-        "unique_clones": 17
+        "clones": 14,
+        "unique_clones": 11
       },
       "72h": {
-        "views": 6,
+        "views": 2,
         "unique_views": 2,
-        "clones": 31,
-        "unique_clones": 22
+        "clones": 14,
+        "unique_clones": 11
       },
       "7": {
-        "views": 7,
-        "unique_views": 3,
-        "clones": 43,
-        "unique_clones": 30
-      },
-      "14": {
-        "views": 12,
-        "unique_views": 8,
-        "clones": 85,
-        "unique_clones": 56
-      },
-      "30": {
-        "views": 12,
-        "unique_views": 8,
-        "clones": 87,
-        "unique_clones": 58
-      },
-      "365": {
-        "views": 12,
-        "unique_views": 8,
-        "clones": 87,
-        "unique_clones": 58
-      }
-    },
-    {
-      "name": "openduplex",
-      "total": {
         "views": 8,
-        "unique_views": 8,
-        "clones": 23,
-        "unique_clones": 20
-      },
-      "24h": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 2,
-        "unique_clones": 1
-      },
-      "48h": {
-        "views": 2,
-        "unique_views": 2,
-        "clones": 5,
-        "unique_clones": 4
-      },
-      "72h": {
-        "views": 2,
-        "unique_views": 2,
-        "clones": 6,
-        "unique_clones": 5
-      },
-      "7": {
-        "views": 4,
         "unique_views": 4,
-        "clones": 9,
-        "unique_clones": 7
+        "clones": 45,
+        "unique_clones": 33
       },
       "14": {
-        "views": 8,
-        "unique_views": 8,
-        "clones": 21,
-        "unique_clones": 18
+        "views": 11,
+        "unique_views": 7,
+        "clones": 73,
+        "unique_clones": 55
       },
       "30": {
-        "views": 8,
-        "unique_views": 8,
-        "clones": 23,
-        "unique_clones": 20
+        "views": 14,
+        "unique_views": 10,
+        "clones": 101,
+        "unique_clones": 69
       },
       "365": {
-        "views": 8,
-        "unique_views": 8,
-        "clones": 23,
-        "unique_clones": 20
+        "views": 14,
+        "unique_views": 10,
+        "clones": 101,
+        "unique_clones": 69
       }
     },
     {
       "name": "jds6600-web-controller",
       "total": {
-        "views": 7,
-        "unique_views": 6,
-        "clones": 7,
-        "unique_clones": 7
+        "views": 14,
+        "unique_views": 11,
+        "clones": 8,
+        "unique_clones": 8
       },
       "24h": {
-        "views": 4,
-        "unique_views": 3,
+        "views": 7,
+        "unique_views": 5,
         "clones": 1,
         "unique_clones": 1
       },
       "48h": {
-        "views": 5,
-        "unique_views": 4,
+        "views": 7,
+        "unique_views": 5,
         "clones": 1,
         "unique_clones": 1
       },
       "72h": {
-        "views": 5,
-        "unique_views": 4,
-        "clones": 2,
-        "unique_clones": 2
+        "views": 7,
+        "unique_views": 5,
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
-        "views": 7,
-        "unique_views": 6,
+        "views": 12,
+        "unique_views": 9,
         "clones": 3,
         "unique_clones": 3
       },
       "14": {
-        "views": 7,
-        "unique_views": 6,
-        "clones": 7,
-        "unique_clones": 7
+        "views": 14,
+        "unique_views": 11,
+        "clones": 8,
+        "unique_clones": 8
       },
       "30": {
-        "views": 7,
-        "unique_views": 6,
-        "clones": 7,
-        "unique_clones": 7
+        "views": 14,
+        "unique_views": 11,
+        "clones": 8,
+        "unique_clones": 8
       },
       "365": {
+        "views": 14,
+        "unique_views": 11,
+        "clones": 8,
+        "unique_clones": 8
+      }
+    },
+    {
+      "name": "openduplex",
+      "total": {
+        "views": 10,
+        "unique_views": 10,
+        "clones": 29,
+        "unique_clones": 25
+      },
+      "24h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 6,
+        "unique_clones": 5
+      },
+      "48h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 6,
+        "unique_clones": 5
+      },
+      "72h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 6,
+        "unique_clones": 5
+      },
+      "7": {
+        "views": 4,
+        "unique_views": 4,
+        "clones": 12,
+        "unique_clones": 10
+      },
+      "14": {
         "views": 7,
-        "unique_views": 6,
-        "clones": 7,
-        "unique_clones": 7
+        "unique_views": 7,
+        "clones": 20,
+        "unique_clones": 16
+      },
+      "30": {
+        "views": 10,
+        "unique_views": 10,
+        "clones": 29,
+        "unique_clones": 25
+      },
+      "365": {
+        "views": 10,
+        "unique_views": 10,
+        "clones": 29,
+        "unique_clones": 25
       }
     },
     {
       "name": "plutosdr-fft-log",
       "total": {
-        "views": 7,
-        "unique_views": 4,
-        "clones": 6,
-        "unique_clones": 5
+        "views": 8,
+        "unique_views": 5,
+        "clones": 7,
+        "unique_clones": 6
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
-        "views": 0,
-        "unique_views": 0,
+        "views": 1,
+        "unique_views": 1,
         "clones": 1,
         "unique_clones": 1
       },
       "7": {
-        "views": 7,
-        "unique_views": 4,
+        "views": 1,
+        "unique_views": 1,
         "clones": 2,
         "unique_clones": 2
       },
       "14": {
-        "views": 7,
+        "views": 8,
+        "unique_views": 5,
+        "clones": 4,
+        "unique_clones": 4
+      },
+      "30": {
+        "views": 8,
+        "unique_views": 5,
+        "clones": 7,
+        "unique_clones": 6
+      },
+      "365": {
+        "views": 8,
+        "unique_views": 5,
+        "clones": 7,
+        "unique_clones": 6
+      }
+    },
+    {
+      "name": "pyylmao",
+      "total": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "24h": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "48h": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "72h": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "7": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "14": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "30": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      },
+      "365": {
+        "views": 6,
+        "unique_views": 5,
+        "clones": 47,
+        "unique_clones": 33
+      }
+    },
+    {
+      "name": "kibash",
+      "total": {
+        "views": 4,
         "unique_views": 4,
         "clones": 6,
+        "unique_clones": 6
+      },
+      "24h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "7": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 3,
+        "unique_clones": 3
+      },
+      "14": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 5,
         "unique_clones": 5
       },
       "30": {
-        "views": 7,
+        "views": 4,
         "unique_views": 4,
         "clones": 6,
-        "unique_clones": 5
+        "unique_clones": 6
       },
       "365": {
-        "views": 7,
+        "views": 4,
         "unique_views": 4,
         "clones": 6,
-        "unique_clones": 5
+        "unique_clones": 6
       }
     },
     {
@@ -420,57 +573,6 @@
       "total": {
         "views": 4,
         "unique_views": 2,
-        "clones": 4,
-        "unique_clones": 4
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "14": {
-        "views": 4,
-        "unique_views": 2,
-        "clones": 4,
-        "unique_clones": 4
-      },
-      "30": {
-        "views": 4,
-        "unique_views": 2,
-        "clones": 4,
-        "unique_clones": 4
-      },
-      "365": {
-        "views": 4,
-        "unique_views": 2,
-        "clones": 4,
-        "unique_clones": 4
-      }
-    },
-    {
-      "name": "kibash",
-      "total": {
-        "views": 3,
-        "unique_views": 3,
         "clones": 5,
         "unique_clones": 5
       },
@@ -489,30 +591,30 @@
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 1,
+        "unique_clones": 1
       },
       "14": {
-        "views": 3,
-        "unique_views": 3,
-        "clones": 4,
-        "unique_clones": 4
+        "views": 4,
+        "unique_views": 2,
+        "clones": 5,
+        "unique_clones": 5
       },
       "30": {
-        "views": 3,
-        "unique_views": 3,
+        "views": 4,
+        "unique_views": 2,
         "clones": 5,
         "unique_clones": 5
       },
       "365": {
-        "views": 3,
-        "unique_views": 3,
+        "views": 4,
+        "unique_views": 2,
         "clones": 5,
         "unique_clones": 5
       }
@@ -520,52 +622,205 @@
     {
       "name": "notcurses",
       "total": {
-        "views": 3,
-        "unique_views": 3,
-        "clones": 2,
-        "unique_clones": 2
+        "views": 4,
+        "unique_views": 4,
+        "clones": 3,
+        "unique_clones": 3
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "48h": {
         "views": 1,
         "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
         "views": 1,
         "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
-        "views": 1,
+        "views": 2,
+        "unique_views": 2,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "14": {
+        "views": 4,
+        "unique_views": 4,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "30": {
+        "views": 4,
+        "unique_views": 4,
+        "clones": 3,
+        "unique_clones": 3
+      },
+      "365": {
+        "views": 4,
+        "unique_views": 4,
+        "clones": 3,
+        "unique_clones": 3
+      }
+    },
+    {
+      "name": "pyylmao-commands",
+      "total": {
+        "views": 3,
         "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "24h": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "48h": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "72h": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "7": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "14": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "30": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      },
+      "365": {
+        "views": 3,
+        "unique_views": 1,
+        "clones": 52,
+        "unique_clones": 37
+      }
+    },
+    {
+      "name": "ansi2irc",
+      "total": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 26,
+        "unique_clones": 19
+      },
+      "24h": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 22,
+        "unique_clones": 15
+      },
+      "48h": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 22,
+        "unique_clones": 15
+      },
+      "72h": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 22,
+        "unique_clones": 15
+      },
+      "7": {
+        "views": 3,
+        "unique_views": 3,
+        "clones": 22,
+        "unique_clones": 15
       },
       "14": {
         "views": 3,
         "unique_views": 3,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 25,
+        "unique_clones": 18
       },
       "30": {
         "views": 3,
         "unique_views": 3,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 26,
+        "unique_clones": 19
       },
       "365": {
         "views": 3,
         "unique_views": 3,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 26,
+        "unique_clones": 19
+      }
+    },
+    {
+      "name": "fancyjson",
+      "total": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "24h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "48h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "72h": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "7": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "14": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "30": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
+      },
+      "365": {
+        "views": 2,
+        "unique_views": 2,
+        "clones": 34,
+        "unique_clones": 22
       }
     },
     {
@@ -579,32 +834,32 @@
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
-        "views": 2,
-        "unique_views": 2,
+        "views": 0,
+        "unique_views": 0,
         "clones": 2,
         "unique_clones": 2
       },
       "14": {
         "views": 2,
         "unique_views": 2,
-        "clones": 8,
-        "unique_clones": 8
+        "clones": 7,
+        "unique_clones": 7
       },
       "30": {
         "views": 2,
@@ -642,18 +897,18 @@
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 3
+        "clones": 3,
+        "unique_clones": 2
       },
       "14": {
-        "views": 2,
-        "unique_views": 2,
+        "views": 1,
+        "unique_views": 1,
         "clones": 6,
         "unique_clones": 5
       },
@@ -675,50 +930,50 @@
       "total": {
         "views": 2,
         "unique_views": 2,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 6,
+        "unique_clones": 6
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 3,
+        "unique_clones": 3
       },
       "48h": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 0,
+        "unique_views": 0,
+        "clones": 3,
+        "unique_clones": 3
       },
       "72h": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 0,
+        "unique_views": 0,
+        "clones": 3,
+        "unique_clones": 3
       },
       "7": {
         "views": 1,
         "unique_views": 1,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "14": {
-        "views": 2,
-        "unique_views": 2,
         "clones": 3,
         "unique_clones": 3
+      },
+      "14": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 5,
+        "unique_clones": 5
       },
       "30": {
         "views": 2,
         "unique_views": 2,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 6,
+        "unique_clones": 6
       },
       "365": {
         "views": 2,
         "unique_views": 2,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 6,
+        "unique_clones": 6
       }
     },
     {
@@ -748,14 +1003,14 @@
         "unique_clones": 0
       },
       "7": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 1,
-        "unique_clones": 1
+        "views": 0,
+        "unique_views": 0,
+        "clones": 0,
+        "unique_clones": 0
       },
       "14": {
-        "views": 2,
-        "unique_views": 2,
+        "views": 1,
+        "unique_views": 1,
         "clones": 3,
         "unique_clones": 3
       },
@@ -773,54 +1028,207 @@
       }
     },
     {
-      "name": "nitromafia",
+      "name": "pschedule",
       "total": {
         "views": 1,
         "unique_views": 1,
-        "clones": 51,
-        "unique_clones": 43
+        "clones": 72,
+        "unique_clones": 24
       },
       "24h": {
         "views": 1,
         "unique_views": 1,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 72,
+        "unique_clones": 24
       },
       "48h": {
         "views": 1,
         "unique_views": 1,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 72,
+        "unique_clones": 24
       },
       "72h": {
         "views": 1,
         "unique_views": 1,
-        "clones": 6,
-        "unique_clones": 6
+        "clones": 72,
+        "unique_clones": 24
       },
       "7": {
         "views": 1,
         "unique_views": 1,
-        "clones": 51,
-        "unique_clones": 43
+        "clones": 72,
+        "unique_clones": 24
       },
       "14": {
         "views": 1,
         "unique_views": 1,
-        "clones": 51,
-        "unique_clones": 43
+        "clones": 72,
+        "unique_clones": 24
       },
       "30": {
         "views": 1,
         "unique_views": 1,
-        "clones": 51,
-        "unique_clones": 43
+        "clones": 72,
+        "unique_clones": 24
       },
       "365": {
         "views": 1,
         "unique_views": 1,
-        "clones": 51,
-        "unique_clones": 43
+        "clones": 72,
+        "unique_clones": 24
+      }
+    },
+    {
+      "name": "rirch",
+      "total": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 55,
+        "unique_clones": 16
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 53,
+        "unique_clones": 14
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 53,
+        "unique_clones": 14
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 53,
+        "unique_clones": 14
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 53,
+        "unique_clones": 14
+      },
+      "14": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 55,
+        "unique_clones": 16
+      },
+      "30": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 55,
+        "unique_clones": 16
+      },
+      "365": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 55,
+        "unique_clones": 16
+      }
+    },
+    {
+      "name": "nitromafia",
+      "total": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 53,
+        "unique_clones": 45
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 2,
+        "unique_clones": 2
+      },
+      "7": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 8,
+        "unique_clones": 8
+      },
+      "14": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 53,
+        "unique_clones": 45
+      },
+      "30": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 53,
+        "unique_clones": 45
+      },
+      "365": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 53,
+        "unique_clones": 45
+      }
+    },
+    {
+      "name": "soapysdr-fft-log",
+      "total": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 11,
+        "unique_clones": 9
+      },
+      "24h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "7": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
+      },
+      "14": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 8,
+        "unique_clones": 7
+      },
+      "30": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 11,
+        "unique_clones": 9
+      },
+      "365": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 11,
+        "unique_clones": 9
       }
     },
     {
@@ -852,14 +1260,14 @@
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 0,
+        "unique_clones": 0
       },
       "14": {
         "views": 1,
         "unique_views": 1,
-        "clones": 6,
-        "unique_clones": 5
+        "clones": 5,
+        "unique_clones": 4
       },
       "30": {
         "views": 1,
@@ -871,6 +1279,57 @@
         "views": 1,
         "unique_views": 1,
         "clones": 6,
+        "unique_clones": 5
+      }
+    },
+    {
+      "name": "magiclass",
+      "total": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 5,
+        "unique_clones": 5
+      },
+      "24h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "48h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "72h": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "7": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 0,
+        "unique_clones": 0
+      },
+      "14": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 4,
+        "unique_clones": 4
+      },
+      "30": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 5,
+        "unique_clones": 5
+      },
+      "365": {
+        "views": 1,
+        "unique_views": 1,
+        "clones": 5,
         "unique_clones": 5
       }
     },
@@ -901,16 +1360,16 @@
         "unique_clones": 0
       },
       "7": {
-        "views": 1,
-        "unique_views": 1,
+        "views": 0,
+        "unique_views": 0,
         "clones": 0,
         "unique_clones": 0
       },
       "14": {
         "views": 1,
         "unique_views": 1,
-        "clones": 3,
-        "unique_clones": 2
+        "clones": 1,
+        "unique_clones": 1
       },
       "30": {
         "views": 1,
@@ -930,26 +1389,26 @@
       "total": {
         "views": 1,
         "unique_views": 1,
-        "clones": 4,
-        "unique_clones": 4
+        "clones": 5,
+        "unique_clones": 5
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "48h": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
-        "views": 1,
-        "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 0,
+        "unique_views": 0,
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
         "views": 1,
@@ -966,14 +1425,14 @@
       "30": {
         "views": 1,
         "unique_views": 1,
-        "clones": 4,
-        "unique_clones": 4
+        "clones": 5,
+        "unique_clones": 5
       },
       "365": {
         "views": 1,
         "unique_views": 1,
-        "clones": 4,
-        "unique_clones": 4
+        "clones": 5,
+        "unique_clones": 5
       }
     },
     {
@@ -1003,8 +1462,8 @@
         "unique_clones": 0
       },
       "7": {
-        "views": 1,
-        "unique_views": 1,
+        "views": 0,
+        "unique_views": 0,
         "clones": 0,
         "unique_clones": 0
       },
@@ -1028,7 +1487,7 @@
       }
     },
     {
-      "name": "rirch",
+      "name": "llm",
       "total": {
         "views": 1,
         "unique_views": 1,
@@ -1036,28 +1495,28 @@
         "unique_clones": 2
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "views": 1,
+        "unique_views": 1,
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
         "views": 1,
         "unique_views": 1,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "14": {
         "views": 1,
@@ -1111,8 +1570,8 @@
         "unique_clones": 0
       },
       "14": {
-        "views": 1,
-        "unique_views": 1,
+        "views": 0,
+        "unique_views": 0,
         "clones": 1,
         "unique_clones": 1
       },
@@ -1162,8 +1621,8 @@
         "unique_clones": 0
       },
       "14": {
-        "views": 1,
-        "unique_views": 1,
+        "views": 0,
+        "unique_views": 0,
         "clones": 0,
         "unique_clones": 0
       },
@@ -1181,54 +1640,207 @@
       }
     },
     {
-      "name": "soapysdr-fft-log",
+      "name": "ircrobots",
       "total": {
         "views": 0,
         "unique_views": 0,
-        "clones": 10,
-        "unique_clones": 8
+        "clones": 93,
+        "unique_clones": 35
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 93,
+        "unique_clones": 35
       },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 93,
+        "unique_clones": 35
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 93,
+        "unique_clones": 35
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 2
+        "clones": 93,
+        "unique_clones": 35
       },
       "14": {
         "views": 0,
         "unique_views": 0,
-        "clones": 10,
-        "unique_clones": 8
+        "clones": 93,
+        "unique_clones": 35
       },
       "30": {
         "views": 0,
         "unique_views": 0,
-        "clones": 10,
-        "unique_clones": 8
+        "clones": 93,
+        "unique_clones": 35
       },
       "365": {
         "views": 0,
         "unique_views": 0,
-        "clones": 10,
-        "unique_clones": 8
+        "clones": 93,
+        "unique_clones": 35
+      }
+    },
+    {
+      "name": "html2irc",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 71,
+        "unique_clones": 24
+      }
+    },
+    {
+      "name": "md2irc",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 70,
+        "unique_clones": 20
+      }
+    },
+    {
+      "name": "irc3",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 65,
+        "unique_clones": 22
       }
     },
     {
@@ -1236,50 +1848,254 @@
       "total": {
         "views": 0,
         "unique_views": 0,
-        "clones": 9,
-        "unique_clones": 8
+        "clones": 48,
+        "unique_clones": 29
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 39,
+        "unique_clones": 21
       },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 3
+        "clones": 39,
+        "unique_clones": 21
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 3
+        "clones": 39,
+        "unique_clones": 21
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 5,
-        "unique_clones": 4
+        "clones": 43,
+        "unique_clones": 24
       },
       "14": {
         "views": 0,
         "unique_views": 0,
-        "clones": 9,
-        "unique_clones": 8
+        "clones": 47,
+        "unique_clones": 28
       },
       "30": {
         "views": 0,
         "unique_views": 0,
-        "clones": 9,
-        "unique_clones": 8
+        "clones": 48,
+        "unique_clones": 29
       },
       "365": {
         "views": 0,
         "unique_views": 0,
-        "clones": 9,
-        "unique_clones": 8
+        "clones": 48,
+        "unique_clones": 29
+      }
+    },
+    {
+      "name": "anagram-rs",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 33,
+        "unique_clones": 14
+      }
+    },
+    {
+      "name": "github-repo-traffic-stats",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 29,
+        "unique_clones": 18
+      }
+    },
+    {
+      "name": "FIGfonts",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 18,
+        "unique_clones": 15
+      }
+    },
+    {
+      "name": "pycchat",
+      "total": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "24h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "48h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "72h": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "7": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "14": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "30": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
+      },
+      "365": {
+        "views": 0,
+        "unique_views": 0,
+        "clones": 15,
+        "unique_clones": 13
       }
     },
     {
@@ -1287,152 +2103,50 @@
       "total": {
         "views": 0,
         "unique_views": 0,
-        "clones": 6,
-        "unique_clones": 4
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 1
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 5,
-        "unique_clones": 3
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 5,
-        "unique_clones": 3
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 6,
-        "unique_clones": 4
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 6,
-        "unique_clones": 4
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 6,
-        "unique_clones": 4
-      }
-    },
-    {
-      "name": "magiclass",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 5,
+        "clones": 7,
         "unique_clones": 5
       },
       "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
         "views": 0,
         "unique_views": 0,
         "clones": 1,
         "unique_clones": 1
       },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 4
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 5,
-        "unique_clones": 5
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 5,
-        "unique_clones": 5
-      }
-    },
-    {
-      "name": "ansi2irc",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 4
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 6,
+        "unique_clones": 4
       },
       "14": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 7,
+        "unique_clones": 5
       },
       "30": {
         "views": 0,
         "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 4
+        "clones": 7,
+        "unique_clones": 5
       },
       "365": {
         "views": 0,
         "unique_views": 0,
-        "clones": 4,
-        "unique_clones": 4
+        "clones": 7,
+        "unique_clones": 5
       }
     },
     {
@@ -1440,50 +2154,50 @@
       "total": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 5,
+        "unique_clones": 4
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 2,
+        "unique_clones": 1
       },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 2,
+        "unique_clones": 1
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 2,
+        "unique_clones": 1
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
+        "clones": 2,
         "unique_clones": 1
       },
       "14": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
+        "clones": 4,
         "unique_clones": 3
       },
       "30": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 5,
+        "unique_clones": 4
       },
       "365": {
         "views": 0,
         "unique_views": 0,
-        "clones": 3,
-        "unique_clones": 3
+        "clones": 5,
+        "unique_clones": 4
       }
     },
     {
@@ -1515,8 +2229,8 @@
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "14": {
         "views": 0,
@@ -1560,8 +2274,8 @@
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 2,
-        "unique_clones": 2
+        "clones": 0,
+        "unique_clones": 0
       },
       "7": {
         "views": 0,
@@ -1589,58 +2303,58 @@
       }
     },
     {
-      "name": "ct-scanner",
+      "name": "lwip",
       "total": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 2,
+        "unique_clones": 2
       },
       "24h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "48h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "72h": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 1,
+        "unique_clones": 1
       },
       "7": {
         "views": 0,
         "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
+        "clones": 2,
+        "unique_clones": 2
       },
       "14": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 2,
+        "unique_clones": 2
       },
       "30": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 2,
+        "unique_clones": 2
       },
       "365": {
         "views": 0,
         "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
+        "clones": 2,
+        "unique_clones": 2
       }
     },
     {
-      "name": "llm",
+      "name": "ct-scanner",
       "total": {
         "views": 0,
         "unique_views": 0,
@@ -1742,517 +2456,7 @@
       }
     },
     {
-      "name": "lwip",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 1,
-        "unique_clones": 1
-      }
-    },
-    {
-      "name": "anagram-rs",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "FIGfonts",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "github-repo-traffic-stats",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "html2irc",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "irc3",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "ircrobots",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "md2irc",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "pschedule",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
       "name": "pybot-commands",
-      "total": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "24h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "48h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "72h": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "7": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "14": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "30": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      },
-      "365": {
-        "views": 0,
-        "unique_views": 0,
-        "clones": 0,
-        "unique_clones": 0
-      }
-    },
-    {
-      "name": "pycchat",
       "total": {
         "views": 0,
         "unique_views": 0,
